@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DesignStudio – Bespoke Digital Experiences</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Header Navigation -->
+  <!--
+    The navigation bar matches the reference design with a transparent background
+    and subtle blur. Each nav item contains a small label (e.g. "Projects (06)")
+    and a primary link (e.g. "Work") accompanied by a right pointing arrow.
+    A progress bar spans the bottom of the header to illustrate how far
+    the user has scrolled down the page.
+  -->
+  <header class="header">
+    <div class="header-inner">
+      <!-- Left side: logo scribble and tagline -->
+      <div class="logo-wrapper">
+        <div class="logo-sign">M</div>
+        <div class="tagline">A studio crafting captivating<br />digital experiences.</div>
+      </div>
+      <!-- Right side: nav items with small labels and arrows -->
+      <nav class="main-nav">
+        <div class="nav-item">
+          <small>Projects (06)</small>
+          <a href="#work" class="nav-link">Work<span class="arrow">→</span></a>
+        </div>
+        <div class="nav-item">
+          <small>Who we are</small>
+          <a href="#about" class="nav-link">About<span class="arrow">→</span></a>
+        </div>
+        <div class="nav-item">
+          <small>Get in touch</small>
+          <a href="#contact" class="nav-link">Contact<span class="arrow">→</span></a>
+        </div>
+      </nav>
+    </div>
+    <!-- Scroll progress bar -->
+    <div class="progress-bar"><div class="progress"></div></div>
+  </header>
+
+  <!-- Horizontal Scroll Section (Hero, Mission & Services) -->
+  <!--
+    This horizontal section contains the hero and subsequent slides for
+    the mission and each of our core services. As the user scrolls
+    vertically, the content slides horizontally from right to left,
+    revealing the next panel. Each panel occupies the full viewport.
+  -->
+  <section class="horizontal" id="home">
+    <!-- The viewport holds the wide row of slides and clips the overflow.  It is sticky to the
+         top of the viewport so the horizontal animation appears while scrolling. -->
+    <div class="horizontal-viewport">
+      <div class="horizontal-inner">
+      <!-- Slide 1: Hero -->
+      <div class="h-slide h-hero">
+        <div class="h-hero-left">
+          <h1>Beautiful digital experiences that convert by‑passers to customers</h1>
+          <p class="hero-intro">We specialize in bespoke UX/UI design, branding, and blending artistry with innovation to craft scalable, impactful designs that resonate with users and grow with the business.</p>
+          <div class="hero-thumbnail"></div>
+          <span class="scroll-hint">Scroll For More</span>
+        </div>
+        <div class="h-hero-right"></div>
+      </div>
+      <!-- Slide 2: Mission & UX/UI Design -->
+      <div class="h-slide h-service">
+        <div class="slide-content-left">
+          <span class="section-label">• Our mission</span>
+          <h2>Redefine the digital landscape by crafting elegant, human‑centered experiences that seamlessly blend beauty and functionality</h2>
+          <p>From intuitive dashboards to immersive websites, we blend creativity with strategy to deliver elegant, user‑centric solutions tailored to your brand’s vision.</p>
+          <div class="slide-links">
+            <a href="#work" class="slide-link">Experience the Work<span class="arrow">→</span></a>
+            <a href="#contact" class="slide-link">Inquire<span class="arrow">→</span></a>
+          </div>
+        </div>
+        <div class="slide-content-right">
+          <div class="service-number-big">1</div>
+          <h3>UX/UI Design</h3>
+          <p>Transform complex data into intuitive, visually refined dashboards that empower confident decision‑making.</p>
+        </div>
+      </div>
+      <!-- Slide 3: Dashboard Design -->
+      <div class="h-slide h-service">
+        <div class="slide-content-left with-image">
+          <div class="service-background service-bg-2"></div>
+          <div class="service-overlay">
+            <div class="service-number-big">2</div>
+            <h3>Dashboard Design</h3>
+            <p>Built to decode complexity, our dashboards transform data into elegant and intuitive interfaces.</p>
+          </div>
+        </div>
+        <div class="slide-content-right">
+          <!-- empty placeholder to balance layout -->
+        </div>
+      </div>
+      <!-- Slide 4: Web & App Design -->
+      <div class="h-slide h-service">
+        <div class="slide-content-left">
+          <div class="service-number-big">3</div>
+          <h3>Web &amp; App Design</h3>
+          <p>Crafted for clarity and growth, our web and app experiences are designed to engage and scale seamlessly.</p>
+        </div>
+        <div class="slide-content-right with-image">
+          <div class="service-background service-bg-3"></div>
+        </div>
+      </div>
+      <!-- Slide 5: Branding Identity -->
+      <div class="h-slide h-service">
+        <div class="slide-content-left with-image">
+          <div class="service-background service-bg-4"></div>
+        </div>
+        <div class="slide-content-right">
+          <div class="service-number-big">4</div>
+          <h3>Branding Identity</h3>
+          <p>From strategy and messaging to visual identity, each brand is designed to be scalable, sustainable, and impactful across every digital platform.</p>
+        </div>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Work Section -->
+  <section class="featured-work" id="work">
+    <div class="container">
+      <h2>Featured Work</h2>
+      <div class="slider-wrapper">
+        <button class="slider-btn prev" aria-label="Previous project">&#x3c;</button>
+        <div class="slider" id="workSlider">
+          <div class="slide">
+            <div class="slide-image slide-image-1"></div>
+            <div class="slide-content">
+              <h3>Project One</h3>
+              <p>A creative project exploring the boundaries of digital storytelling.</p>
+              <a href="#" class="btn">View Project</a>
+            </div>
+          </div>
+          <div class="slide">
+            <div class="slide-image slide-image-2"></div>
+            <div class="slide-content">
+              <h3>Project Two</h3>
+              <p>An innovative platform designed for seamless user experiences.</p>
+              <a href="#" class="btn">View Project</a>
+            </div>
+          </div>
+          <div class="slide">
+            <div class="slide-image slide-image-3"></div>
+            <div class="slide-content">
+              <h3>Project Three</h3>
+              <p>A modern brand identity brought to life through design.</p>
+              <a href="#" class="btn">View Project</a>
+            </div>
+          </div>
+          <div class="slide">
+            <div class="slide-image slide-image-4"></div>
+            <div class="slide-content">
+              <h3>Project Four</h3>
+              <p>A data‑driven dashboard that turns complexity into clarity.</p>
+              <a href="#" class="btn">View Project</a>
+            </div>
+          </div>
+        </div>
+        <button class="slider-btn next" aria-label="Next project">&#x3e;</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Showcase Section -->
+  <!--
+    This section presents a full screen showcase of highlighted projects. Each project
+    occupies the full viewport and transitions on scroll. The central circle displays
+    a preview image which rotates through the project thumbnails while the ring
+    animates to indicate progress. A custom cursor appears over the section
+    inviting users to view the project.
+  -->
+  <section class="projects" id="projects">
+    <div class="project-slide" data-index="0">
+      <div class="project-bg" style="background-image: url('images/service1.png');"></div>
+      <div class="project-overlay">
+        <h3 class="project-name">Brownvase</h3>
+        <div class="circle-wrapper">
+          <div class="project-circle">
+            <div class="project-ring"></div>
+            <img src="images/service1.png" alt="Project thumbnail">
+          </div>
+          <div class="project-counter"><span class="current">01</span>/<span class="total">04</span></div>
+        </div>
+        <p class="project-instruction">Scroll</p>
+      </div>
+    </div>
+    <div class="project-slide" data-index="1">
+      <div class="project-bg" style="background-image: url('images/service2.png');"></div>
+      <div class="project-overlay">
+        <h3 class="project-name">Watt Property</h3>
+        <div class="circle-wrapper">
+          <div class="project-circle">
+            <div class="project-ring"></div>
+            <img src="images/service2.png" alt="Project thumbnail">
+          </div>
+          <div class="project-counter"><span class="current">02</span>/<span class="total">04</span></div>
+        </div>
+        <p class="project-instruction">Scroll</p>
+      </div>
+    </div>
+    <div class="project-slide" data-index="2">
+      <div class="project-bg" style="background-image: url('images/mission.png');"></div>
+      <div class="project-overlay">
+        <h3 class="project-name">The Place</h3>
+        <div class="circle-wrapper">
+          <div class="project-circle">
+            <div class="project-ring"></div>
+            <img src="images/mission.png" alt="Project thumbnail">
+          </div>
+          <div class="project-counter"><span class="current">03</span>/<span class="total">04</span></div>
+        </div>
+        <p class="project-instruction">Scroll</p>
+      </div>
+    </div>
+    <div class="project-slide" data-index="3">
+      <div class="project-bg" style="background-image: linear-gradient(135deg, #E8E8F5, #FDEBE6);"></div>
+      <div class="project-overlay">
+        <h3 class="project-name">Sparkcards</h3>
+        <div class="circle-wrapper">
+          <div class="project-circle">
+            <div class="project-ring"></div>
+            <img src="images/service1.png" alt="Project thumbnail">
+          </div>
+          <div class="project-counter"><span class="current">04</span>/<span class="total">04</span></div>
+        </div>
+        <p class="project-instruction">Scroll</p>
+      </div>
+    </div>
+    <!-- Custom cursor for the projects section -->
+    <div class="projects-cursor" id="projectsCursor">
+      <span>View Project</span>
+    </div>
+  </section>
+
+  <!-- Feature Highlights Section -->
+  <section class="features">
+    <div class="container">
+      <div class="features-grid">
+        <div class="feature-item">
+          <span class="feature-number">01</span>
+          <h3>Strategy Led</h3>
+          <p>Every decision is rooted in research and insights.</p>
+        </div>
+        <div class="feature-item">
+          <span class="feature-number">02</span>
+          <h3>Elegance &amp; Innovation</h3>
+          <p>We marry timeless design principles with cutting‑edge tech.</p>
+        </div>
+        <div class="feature-item">
+          <span class="feature-number">03</span>
+          <h3>Tailored Solutions</h3>
+          <p>Each solution is custom‑crafted for your unique needs.</p>
+        </div>
+        <div class="feature-item">
+          <span class="feature-number">04</span>
+          <h3>Built to Scale</h3>
+          <p>Our designs adapt and grow with your business.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Idea to Impact Section -->
+  <section class="idea-impact">
+    <div class="container idea-wrapper">
+      <div class="idea-image"></div>
+      <div class="idea-content">
+        <h2>From Idea to Impact</h2>
+        <p>Our process is designed to carry your vision from the spark of an idea through to a polished, impactful digital experience.</p>
+        <p>We blend strategy, creativity and technology to deliver solutions that resonate and scale gracefully.</p>
+        <a href="#" class="btn">View Our Process</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="testimonials">
+    <div class="container">
+      <h2>Client Feedback</h2>
+      <div class="testimonials-wrapper">
+        <div class="testimonial">
+          <p class="testimonial-text">“This studio elevated our brand with elegance and functionality beyond our expectations.”</p>
+          <p class="testimonial-author">— Alex Johnson, CEO of Blue Real Estate</p>
+        </div>
+        <div class="testimonial">
+          <p class="testimonial-text">“Their design transformed our product into a delightful experience our users love.”</p>
+          <p class="testimonial-author">— Sarah Lee, Co‑Founder of Bright Apps</p>
+        </div>
+        <div class="testimonial">
+          <p class="testimonial-text">“Working with this team was a breeze; they delivered on time and beyond scope.”</p>
+          <p class="testimonial-author">— Mike Kim, Product Manager at Data Insight</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="about" id="about">
+    <div class="container about-wrapper">
+      <div class="about-image"></div>
+      <div class="about-content">
+        <h2>About Our Studio</h2>
+        <p>We are a collective of designers and technologists who believe in the power of beauty and usability. Our mission is to create digital experiences that feel timeless, thoughtful and human.</p>
+        <p>By collaborating closely with clients, we translate brand essence into digital expressions that captivate and convert.</p>
+        <a href="#" class="btn">More About Us</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Call to Action Section -->
+  <section class="cta" id="contact">
+    <div class="container cta-wrapper">
+      <h2>Let’s bring your vision to life.</h2>
+      <p>Get in touch to discuss your project and receive a personalized proposal.</p>
+      <a href="#" class="btn">Inquire</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-top">
+      <div class="footer-logo">DesignStudio</div>
+      <nav class="footer-nav">
+        <a href="#home">01 . Home</a>
+        <a href="#about">02 . About</a>
+        <a href="#work">03 . Work</a>
+        <a href="#contact">04 . Contact</a>
+      </nav>
+      <div class="footer-contact">
+        <a href="mailto:info@example.com">info@example.com</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2025 DesignStudio — All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

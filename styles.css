@@ -1,0 +1,1057 @@
+/* Base Styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+  color: #222;
+  background-color: #FCF7F1;
+  /* Prevent horizontal overflow from wide animations */
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 0.5rem;
+  color: #111;
+}
+
+p {
+  margin-bottom: 1rem;
+  color: #444;
+  font-size: 1rem;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* Header */
+/*
+  The navigation bar is sticky and translucent with a backdrop blur.  A
+  custom layout replicates the reference design: a scribbled "M" on the
+  left with a two‑line tagline, and three nav items on the right with
+  small labels and large links separated by subtle dividers.  A slim
+  progress bar spans the bottom of the header.
+*/
+.header {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  background-color: rgba(252,247,241,0.8);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+.header-inner {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  height: 80px;
+}
+
+/* Left side: scribble logo and tagline */
+.logo-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex: 2;
+  border-right: 1px solid rgba(0,0,0,0.1);
+  padding-left: 1.5rem;
+}
+
+/* Fake scribble – use a monospaced letter to approximate a hand‑drawn logo */
+.logo-sign {
+  font-family: 'Brush Script MT', cursive;
+  font-size: 2rem;
+  color: #222;
+  line-height: 1;
+}
+
+.tagline {
+  font-size: 0.8rem;
+  line-height: 1.2;
+  color: #444;
+}
+
+/* Nav container */
+.main-nav {
+  display: flex;
+  flex: 3;
+  height: 100%;
+}
+
+.nav-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 1.5rem;
+  border-right: 1px solid rgba(0,0,0,0.1);
+}
+
+.nav-item:last-child {
+  border-right: none;
+}
+
+.nav-item small {
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  color: #888;
+  margin-bottom: 0.25rem;
+  text-transform: none;
+}
+
+.nav-link {
+  font-size: 1rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  color: #111;
+  transition: color 0.3s ease;
+}
+
+.nav-link .arrow {
+  margin-left: 0.4rem;
+  transition: transform 0.3s ease;
+}
+
+.nav-link:hover {
+  color: #A35DF8;
+}
+
+.nav-link:hover .arrow {
+  transform: translateX(4px);
+}
+
+/* Progress bar at bottom of header */
+.progress-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: rgba(0,0,0,0.1);
+  overflow: hidden;
+}
+
+.progress-bar .progress {
+  height: 100%;
+  width: 0;
+  background-color: #A35DF8;
+  transition: width 0.1s ease;
+}
+
+/* Hero Section */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1rem;
+  color: #111;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 700px;
+  text-align: center;
+}
+
+.hero-content h1 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.hero-content p {
+  font-size: 1.1rem;
+  max-width: 600px;
+  margin: 0 auto 1.5rem;
+  color: #555;
+}
+
+.scroll-indicator {
+  display: block;
+  font-size: 0.9rem;
+  letter-spacing: 0.1em;
+  color: #888;
+  margin-top: 2rem;
+}
+
+.hero-images {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+}
+
+.hero-image {
+  flex: 1;
+  background-size: cover;
+  background-position: center;
+  filter: brightness(0.9);
+}
+
+/* Left side of hero uses a soft gradient background */
+.hero-image-left {
+  background: linear-gradient(130deg, #FDEBE6, #E8E8F5);
+}
+
+/* Right side uses the abstract image */
+.hero-image-right {
+  background-image: url('images/hero2.png');
+}
+
+/* Mission Section */
+.mission {
+  padding: 6rem 0;
+}
+
+.mission-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3rem;
+}
+
+.mission-content {
+  flex: 1 1 500px;
+}
+
+.mission-content h2 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.mission-image {
+  flex: 1 1 400px;
+  height: 350px;
+  background-image: url('images/mission.png');
+  background-size: cover;
+  background-position: center;
+  border-radius: 12px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+}
+
+/* Services Section */
+.services {
+  padding: 6rem 0;
+  background-color: #F4F0F7;
+}
+
+.services h2 {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 3rem;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 2rem;
+}
+
+.service-item {
+  background-color: #FFFFFF;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.service-item:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+.service-number {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #A35DF8;
+  margin-bottom: 0.5rem;
+}
+
+.service-item h3 {
+  font-size: 1.4rem;
+  margin-bottom: 0.5rem;
+}
+
+.service-item p {
+  flex: 1;
+  color: #666;
+}
+
+.service-image {
+  margin-top: 1.5rem;
+  height: 160px;
+  border-radius: 10px;
+  background-size: cover;
+  background-position: center;
+}
+
+/* Assign images to the first two services */
+.service-image-1 {
+  background-image: url('images/service1.png');
+}
+
+.service-image-2 {
+  background-image: url('images/service2.png');
+}
+
+/* Use soft gradients for the remaining service images */
+.service-image-3 {
+  background: linear-gradient(135deg, #FDEBE6, #E8E8F5);
+}
+
+.service-image-4 {
+  background: linear-gradient(135deg, #E8E8F5, #DDEBF7);
+}
+
+/* Featured Work Section */
+.featured-work {
+  padding: 6rem 0;
+}
+
+.featured-work h2 {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 3rem;
+}
+
+.slider-wrapper {
+  position: relative;
+  overflow: hidden;
+}
+
+.slider {
+  display: flex;
+  transition: transform 0.6s ease;
+}
+
+.slide {
+  min-width: 100%;
+  padding: 0 1rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.slide-image {
+  height: 300px;
+  border-radius: 12px;
+  background-size: cover;
+  background-position: center;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.08);
+}
+
+.slide-content h3 {
+  font-size: 1.4rem;
+  margin-bottom: 0.5rem;
+}
+
+.slide-content p {
+  color: #555;
+  margin-bottom: 1rem;
+}
+
+.slider-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgba(0,0,0,0.3);
+  color: #fff;
+  border: none;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.slider-btn:hover {
+  background-color: rgba(0,0,0,0.5);
+}
+
+.slider-btn.prev {
+  left: 1rem;
+}
+
+.slider-btn.next {
+  right: 1rem;
+}
+
+/* Slide backgrounds */
+.slide-image-1 {
+  background-image: url('images/service1.png');
+}
+.slide-image-2 {
+  background-image: url('images/service2.png');
+}
+.slide-image-3 {
+  background-image: url('images/mission.png');
+}
+.slide-image-4 {
+  background: linear-gradient(135deg, #FDEBE6, #E8E8F5);
+}
+
+/* Projects Showcase Section */
+.projects {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+  background-color: #111;
+  color: #fff;
+  cursor: none; /* Hide default cursor within this section */
+}
+
+.project-slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  pointer-events: none;
+}
+
+.project-slide.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.project-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  filter: brightness(0.35);
+}
+
+.project-overlay {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 5%;
+  color: #fff;
+}
+
+.project-name {
+  font-size: 2.5rem;
+  font-weight: 600;
+  color: #fff;
+  max-width: 40%;
+  margin-right: 2rem;
+}
+
+.circle-wrapper {
+  position: relative;
+  width: 350px;
+  height: 350px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.project-circle {
+  position: relative;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Ring around the circle */
+.project-ring {
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.4);
+  pointer-events: none;
+  transition: transform 0.6s ease;
+}
+
+.project-circle img {
+  width: 220px;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 50%;
+  transition: transform 0.6s ease;
+}
+
+.project-counter {
+  font-size: 1rem;
+  letter-spacing: 0.1em;
+  color: #ccc;
+  margin-top: 0.5rem;
+}
+
+.project-instruction {
+  font-size: 0.9rem;
+  color: #aaa;
+  letter-spacing: 0.1em;
+}
+
+/* Custom cursor for projects section */
+.projects-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background-color: rgba(255,255,255,0.8);
+  color: #111;
+  font-size: 0.7rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease, transform 0.1s ease;
+  z-index: 9999;
+}
+
+.projects-cursor span {
+  pointer-events: none;
+}
+
+/* Features Section */
+.features {
+  padding: 6rem 0;
+  background-color: #FCF7F1;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 2rem;
+}
+
+.feature-item {
+  background-color: #FFFFFF;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feature-item:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+.feature-number {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #A35DF8;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.feature-item h3 {
+  font-size: 1.3rem;
+  margin-bottom: 0.5rem;
+}
+
+.feature-item p {
+  color: #555;
+}
+
+/* Idea to Impact Section */
+.idea-impact {
+  padding: 6rem 0;
+}
+
+.idea-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3rem;
+}
+
+.idea-image {
+  flex: 1 1 400px;
+  height: 350px;
+  background-image: url('images/service1.png');
+  background-size: cover;
+  background-position: center;
+  border-radius: 12px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+}
+
+.idea-content {
+  flex: 1 1 500px;
+}
+
+.idea-content h2 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.idea-content p {
+  color: #555;
+  margin-bottom: 1rem;
+}
+
+/* Testimonials Section */
+.testimonials {
+  padding: 6rem 0;
+  background-color: #F4F0F7;
+}
+
+.testimonials h2 {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 3rem;
+}
+
+.testimonials-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.testimonial {
+  background-color: #FFFFFF;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.testimonial-text {
+  font-style: italic;
+  margin-bottom: 1rem;
+  color: #555;
+}
+
+.testimonial-author {
+  color: #777;
+  font-size: 0.95rem;
+}
+
+/* About Section */
+.about {
+  padding: 6rem 0;
+}
+
+.about-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3rem;
+}
+
+.about-image {
+  flex: 1 1 400px;
+  height: 350px;
+  background-image: url('images/mission.png');
+  background-size: cover;
+  background-position: center;
+  border-radius: 12px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+}
+
+.about-content {
+  flex: 1 1 500px;
+}
+
+.about-content h2 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.about-content p {
+  color: #555;
+  margin-bottom: 1rem;
+}
+
+/* CTA Section */
+.cta {
+  padding: 6rem 0;
+  background-color: #A35DF8;
+  color: #FFF;
+  text-align: center;
+}
+
+.cta-wrapper h2 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.cta-wrapper p {
+  margin-bottom: 1.5rem;
+  color: #F8EFFF;
+}
+
+/* Footer */
+.footer {
+  background-color: #111;
+  color: #EEE;
+  padding: 4rem 0 2rem;
+}
+
+.footer-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.footer-logo {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.footer-nav a {
+  margin-right: 1.5rem;
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+  color: #BBB;
+  transition: color 0.3s ease;
+}
+
+.footer-nav a:hover {
+  color: #FFF;
+}
+
+.footer-contact a {
+  color: #BBB;
+  transition: color 0.3s ease;
+}
+
+.footer-contact a:hover {
+  color: #FFF;
+}
+
+.footer-bottom {
+  text-align: center;
+  font-size: 0.85rem;
+  color: #777;
+}
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  background-color: #A35DF8;
+  color: #FFF;
+  padding: 0.8rem 1.6rem;
+  border-radius: 30px;
+  font-size: 0.95rem;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.btn:hover {
+  background-color: #9147cc;
+  transform: translateY(-2px);
+}
+
+/* Section reveal animations */
+section {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+  .hero-content h1 {
+    font-size: 2rem;
+  }
+}
+
+/* Horizontal Scroll Section */
+/*
+  The horizontal section pins itself to the viewport and translates
+  horizontally as the user scrolls vertically.  Each child slide
+  occupies one full viewport width and height.  Breakpoints ensure
+  readability on smaller screens by stacking slides vertically.
+*/
+.horizontal {
+  position: relative;
+  /* Only occupy a single viewport height; horizontal scrolling is
+     triggered manually via JavaScript based on wheel events. */
+  height: 100vh;
+}
+
+/* The horizontal viewport pins the slides to the top of the screen and
+   clips the overflow so the body does not scroll horizontally. */
+.horizontal-viewport {
+  position: sticky;
+  top: 0;
+  overflow: hidden;
+  width: 100vw;
+  height: 100vh;
+}
+
+.horizontal-inner {
+  display: flex;
+  height: 100%;
+  width: calc(100vw * 5);
+  transition: transform 0.2s ease-out;
+}
+
+.h-slide {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Hero slide */
+.h-hero-left {
+  flex: 1;
+  padding: 5vw;
+  background-color: #F5EAE1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.h-hero-left h1 {
+  font-size: clamp(2rem, 4vw + 1rem, 3.8rem);
+  margin-bottom: 1.2rem;
+  max-width: 600px;
+  color: #111;
+}
+
+.hero-intro {
+  font-size: 1rem;
+  max-width: 500px;
+  color: #555;
+  margin-bottom: 1.2rem;
+}
+
+.hero-thumbnail {
+  width: 240px;
+  height: 160px;
+  background-image: url('images/service1.png');
+  background-size: cover;
+  background-position: center;
+  border-radius: 12px;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.12);
+  margin-bottom: 1.5rem;
+}
+
+.scroll-hint {
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  color: #888;
+  margin-top: auto;
+}
+
+.h-hero-right {
+  flex: 1;
+  background-image: url('images/hero2.png');
+  background-size: cover;
+  background-position: center;
+}
+
+/* Generic service slide */
+.h-service {
+  background-color: #FCF7F1;
+  color: #111;
+  display: flex;
+}
+
+.slide-content-left, .slide-content-right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 4vw 5vw;
+}
+
+.section-label {
+  font-size: 0.8rem;
+  color: #A35DF8;
+  margin-bottom: 1rem;
+}
+
+.slide-content-left h2 {
+  font-size: clamp(1.6rem, 3vw + 1rem, 3rem);
+  margin-bottom: 1rem;
+  max-width: 650px;
+  line-height: 1.25;
+}
+
+.slide-content-left p {
+  max-width: 550px;
+  color: #666;
+  margin-bottom: 1.5rem;
+  font-size: 1rem;
+}
+
+.slide-links {
+  display: flex;
+  gap: 2rem;
+}
+
+.slide-link {
+  font-size: 0.9rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  color: #111;
+  transition: color 0.3s ease;
+}
+
+.slide-link .arrow {
+  margin-left: 0.3rem;
+  transition: transform 0.3s ease;
+}
+
+.slide-link:hover {
+  color: #A35DF8;
+}
+
+.slide-link:hover .arrow {
+  transform: translateX(4px);
+}
+
+.service-number-big {
+  font-size: clamp(4rem, 10vw, 8rem);
+  font-weight: 700;
+  color: #444;
+  margin-bottom: 0.5rem;
+}
+
+.slide-content-right h3 {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.slide-content-right p {
+  font-size: 1rem;
+  color: #555;
+}
+
+/* Image backgrounds and overlays */
+.with-image {
+  position: relative;
+}
+
+.service-background {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  filter: brightness(0.9);
+}
+
+.service-bg-2 {
+  background-image: url('images/service2.png');
+}
+
+.service-bg-3 {
+  background-image: url('images/mission.png');
+}
+
+.service-bg-4 {
+  background-image: linear-gradient(135deg, #FDEBE6, #E8E8F5);
+}
+
+.service-overlay {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 4vw 5vw;
+}
+
+/* Small screens: stack the horizontal slides vertically */
+@media (max-width: 768px) {
+  .horizontal {
+    height: auto;
+  }
+  .horizontal-inner {
+    position: static;
+    flex-direction: column;
+    width: 100%;
+  }
+  .h-slide {
+    width: 100%;
+    height: auto;
+    min-height: 100vh;
+  }
+}
+  .nav a {
+    margin-left: 1rem;
+  }
+
+  .mission-wrapper, .idea-wrapper, .about-wrapper {
+    flex-direction: column;
+  }
+
+  .service-image {
+    height: 120px;
+  }
+  .slide-image {
+    height: 240px;
+  }
+  .idea-image, .about-image, .mission-image {
+    height: 250px;
+  }
+}
