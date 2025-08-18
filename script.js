@@ -141,41 +141,24 @@ document.addEventListener('DOMContentLoaded', () => {
   const horizontalSection = document.querySelector('.horizontal');
   const horizontalInner = horizontalSection ? horizontalSection.querySelector('.horizontal-inner') : null;
   const slideCount = horizontalInner ? horizontalInner.children.length : 0;
-  // Wheel‑driven horizontal carousel
   if (horizontalSection && horizontalInner && slideCount > 0) {
-    let hIndex = 0;
-    let hScrolling = false;
-    horizontalSection.addEventListener('wheel', (e) => {
-      const delta = e.deltaY;
-      const atFirst = hIndex === 0;
-      const atLast = hIndex === slideCount - 1;
-      // When at beginning and scrolling up, or at end and scrolling down,
-      // allow default behaviour (vertical scroll) to move off the section.
-      if ((delta < 0 && atFirst) || (delta > 0 && atLast)) {
-        return;
-      }
-      e.preventDefault();
-      if (hScrolling) return;
-      hScrolling = true;
-      if (delta > 0) {
-        hIndex = Math.min(hIndex + 1, slideCount - 1);
-      } else {
-        hIndex = Math.max(hIndex - 1, 0);
-      }
-      horizontalInner.style.transform = `translateX(-${hIndex * 100}vw)`;
-      // Prevent repeated rapid scrolling
-      setTimeout(() => {
-        hScrolling = false;
-      }, 600);
-    }, { passive: false });
+    horizontalSection.style.height = `${slideCount * 100}vh`;
+    horizontalInner.style.width = `${slideCount * 100}vw`;
   }
-  // Scroll event for progress bar (always update regardless of horizontal)
   window.addEventListener('scroll', () => {
     const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
     const scrolled = window.scrollY;
     const progressPercent = scrollableHeight > 0 ? (scrolled / scrollableHeight) * 100 : 0;
     if (progressBar) {
       progressBar.style.width = `${progressPercent}%`;
+    }
+    if (horizontalSection && horizontalInner && slideCount > 0) {
+      const sectionTop = horizontalSection.offsetTop;
+      const maxScroll = horizontalSection.offsetHeight - window.innerHeight;
+      const rawScroll = window.pageYOffset - sectionTop;
+      const scrollPos = Math.min(Math.max(rawScroll, 0), maxScroll);
+      const progress = maxScroll > 0 ? (scrollPos / maxScroll) : 0;
+      horizontalInner.style.transform = `translateX(-${progress * (slideCount - 1) * 100}vw)`;
     }
   });
 });
